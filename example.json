@@ -1,0 +1,34 @@
+{
+  "request": {
+    "regression_bps": 1000,
+    "pairs": [
+      {
+        "id": "warm",
+        "baseline_us": 100,
+        "candidate_us": 120
+      },
+      {
+        "id": "cold",
+        "baseline_us": 250,
+        "candidate_us": 225
+      },
+      {
+        "id": "steady",
+        "baseline_us": 200,
+        "candidate_us": 220
+      }
+    ]
+  },
+  "result": {
+    "pairs": 3,
+    "median_delta_us": 20,
+    "median_change_bps": 1000,
+    "regressions": [
+      "warm"
+    ],
+    "improvements": [
+      "cold"
+    ],
+    "unchanged": []
+  }
+}

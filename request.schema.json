@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "regression_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "pairs": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "baseline_us": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "candidate_us": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "id",
+          "baseline_us",
+          "candidate_us"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "regression_bps",
+    "pairs"
+  ],
+  "additionalProperties": false
+}
